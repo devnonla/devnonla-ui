@@ -21,7 +21,7 @@ function SearchIcon({ size = 14 }: { size?: number }) {
   );
 }
 
-export function SearchInput({ defaultValue = "", onChange, wait = DEFAULT_WAIT, allowClear = true, className, placeholder = "Search…", onPressEnter, size, ...rest }: SearchInputProps) {
+export function SearchInput({ defaultValue = "", onChange, wait = DEFAULT_WAIT, allowClear = true, className, placeholder = "Search…", onPressEnter, size, autoComplete = "off", ...rest }: SearchInputProps) {
   const [value, setValue] = useState(defaultValue);
   const iconSize = getSizeTokens(useControlSize(size)).icon;
   const onChangeRef = useRef(onChange);
@@ -60,6 +60,7 @@ export function SearchInput({ defaultValue = "", onChange, wait = DEFAULT_WAIT, 
   return (
     <Input
       {...rest}
+      autoComplete={autoComplete}
       allowClear={allowClear}
       className={className}
       placeholder={placeholder}

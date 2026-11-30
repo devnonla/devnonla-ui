@@ -245,6 +245,8 @@ export type EditableInputProps = {
   editLabel?: string;
   minWidth?: number;
   size?: ControlSize;
+  /** Native autocomplete hint. Defaults to "new-password" for `type="password"` and "off" otherwise, so browsers never autofill the editor. */
+  autoComplete?: string;
   /** Datatable cells may be cleared. KV/secrets stay required. */
   allowEmpty?: boolean;
   onSave: (value: string) => Promise<void>;
@@ -327,14 +329,14 @@ function EditableKey({ value, editing, onStartEdit, onCancelEdit, onSave, placeh
       </div>
       {editing ? (
         <EditorPopover textRef={textRef} rowRef={rowRef} inputRef={inputRef} size={resolved} multiline={false} saving={saving} selectOnFocus onSave={() => void handleSave()} onCancel={handleCancel}>
-          <input type="text" value={draft} onChange={(e) => setDraft(e.target.value.toUpperCase())} onKeyDown={handleKeyDown} placeholder={placeholder} disabled={saving} className={fieldClass(saving)} />
+          <input type="text" autoComplete="off" value={draft} onChange={(e) => setDraft(e.target.value.toUpperCase())} onKeyDown={handleKeyDown} placeholder={placeholder} disabled={saving} className={fieldClass(saving)} />
         </EditorPopover>
       ) : null}
     </div>
   );
 }
 
-function EditableInputRoot({ display, editing, onStartEdit, onCancelEdit, initialValue, placeholder, type = "text", editLabel = "Edit value", minWidth, size, allowEmpty = false, onSave }: EditableInputProps) {
+function EditableInputRoot({ display, editing, onStartEdit, onCancelEdit, initialValue, placeholder, type = "text", editLabel = "Edit value", minWidth, size, autoComplete, allowEmpty = false, onSave }: EditableInputProps) {
   const resolved = useControlSize(size);
   const tok = getSizeTokens(resolved);
   const [draft, setDraft] = useState(initialValue);
@@ -343,6 +345,7 @@ function EditableInputRoot({ display, editing, onStartEdit, onCancelEdit, initia
   const rowRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const multiline = type === "textarea";
+  const fieldAutoComplete = autoComplete ?? (type === "password" ? "new-password" : "off");
 
   useEffect(() => {
     if (!editing) return;
@@ -387,9 +390,9 @@ function EditableInputRoot({ display, editing, onStartEdit, onCancelEdit, initia
   };
 
   const field = multiline ? (
-    <textarea value={draft} rows={3} onChange={(e) => setDraft(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} disabled={saving} className={fieldClass(saving)} />
+    <textarea autoComplete={fieldAutoComplete} value={draft} rows={3} onChange={(e) => setDraft(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} disabled={saving} className={fieldClass(saving)} />
   ) : (
-    <input type={type} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} disabled={saving} className={fieldClass(saving)} />
+    <input type={type} autoComplete={fieldAutoComplete} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} disabled={saving} className={fieldClass(saving)} />
   );
 
   return (
