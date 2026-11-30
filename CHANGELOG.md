@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.6] - 2026-11-30
+
+### Fixed
+
+- `ChatInput` no longer sends a half-typed message when Enter confirms an IME candidate (Vietnamese, CJK), including on Safari, and hides its placeholder while text is being composed.
+- `ColorPicker`, `EditableInput`, `Pagination` and `TimePicker` ignore the IME-confirming Enter instead of committing the value.
+
 ## [0.20.5] - 2026-11-30
 
 ### Changed
@@ -671,6 +678,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace class `nonla-chat-shimmer` with `Shimmer` or `.nonla-shimmer`.
 - `resolveToolUI(toolName, extras?)` — second argument is optional; extra UIs are checked first.
 
+[0.20.6]: https://github.com/devnonla/devnonla-ui/compare/v0.20.5...v0.20.6
+[0.20.5]: https://github.com/devnonla/devnonla-ui/compare/v0.20.4...v0.20.5
 [0.20.4]: https://github.com/devnonla/devnonla-ui/compare/v0.20.3...v0.20.4
 [0.20.3]: https://github.com/devnonla/devnonla-ui/compare/v0.20.2...v0.20.3
 [0.20.2]: https://github.com/devnonla/devnonla-ui/compare/v0.20.1...v0.20.2
