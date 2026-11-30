@@ -4,6 +4,7 @@ import { usePopupContainer } from "../app/context";
 import { Button } from "../button/Button";
 import { Icon } from "../icon/Icon";
 import { cn } from "../lib/cn";
+import { isImeKeyDown } from "../lib/ime";
 import { type CanonicalSize, type ControlSize, controlHeightVar, controlRadiusVar, getSizeTokens, useControlSize } from "../lib/sizes";
 import { glassSurfaceClass } from "../lib/surface";
 import { message } from "../message/message";
@@ -310,7 +311,7 @@ function EditableKey({ value, editing, onStartEdit, onCancelEdit, onSave, placeh
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !isImeKeyDown(e)) {
       e.preventDefault();
       void handleSave();
     } else if (e.key === "Escape") {
@@ -383,7 +384,7 @@ function EditableInputRoot({ display, editing, onStartEdit, onCancelEdit, initia
       handleCancel();
       return;
     }
-    if (e.key === "Enter" && (!multiline || e.metaKey || e.ctrlKey)) {
+    if (e.key === "Enter" && !isImeKeyDown(e) && (!multiline || e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       void handleSave();
     }

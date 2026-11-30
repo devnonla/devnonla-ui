@@ -1,6 +1,7 @@
 import { type ComponentType, type CSSProperties, cloneElement, isValidElement, type KeyboardEvent, type ReactElement, type ReactNode, useEffect, useState } from "react";
 import { Icon } from "../icon/Icon";
 import { cn } from "../lib/cn";
+import { isImeKeyDown } from "../lib/ime";
 import { type CanonicalSize, type ControlSize, controlFieldFocusBorder, controlFieldSurface, controlFieldTransition, controlHeightVar, controlRadiusVar, getSizeTokens, useControlSize } from "../lib/sizes";
 import { Select, type SelectProps } from "../select/Select";
 
@@ -179,7 +180,7 @@ function MiniField({
       onChange={(e) => setText(e.target.value)}
       onBlur={commit}
       onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && !isImeKeyDown(e)) {
           e.preventDefault();
           commit();
         }
@@ -556,7 +557,7 @@ function JumperField({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && !isImeKeyDown(e)) {
           e.preventDefault();
           onSubmit(value);
         }

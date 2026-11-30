@@ -12,6 +12,7 @@ import {
 } from "react";
 import { usePopupContainer } from "../app/context";
 import { cn } from "../lib/cn";
+import { isImeKeyDown } from "../lib/ime";
 import { type PopperPlacement, placementToRadix } from "../lib/placement";
 import {
   type ControlSize,
@@ -249,7 +250,7 @@ function MiniInput({
   const commit = () => onCommit(text);
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !isImeKeyDown(e)) {
       e.preventDefault();
       commit();
       e.currentTarget.blur();

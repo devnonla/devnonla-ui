@@ -14,6 +14,7 @@ import {
 } from "react";
 import { usePopupContainer } from "../app/context";
 import { cn } from "../lib/cn";
+import { isImeKeyDown } from "../lib/ime";
 import { type PopperPlacement, placementToRadix } from "../lib/placement";
 import { type ControlSize, controlFieldFocusBorder, controlFieldStyle, controlFieldSurface, controlFieldTransition, controlStatusClass, getSizeTokens, useControlSize } from "../lib/sizes";
 import { glassOverlayClass } from "../lib/surface";
@@ -530,7 +531,7 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
       e.preventDefault();
       applyStep(activePart, -1);
       setOpen(true);
-    } else if (e.key === "Enter") {
+    } else if (e.key === "Enter" && !isImeKeyDown(e)) {
       const parsed = parseTime(text);
       commit(parsed);
       setOpen(false);
