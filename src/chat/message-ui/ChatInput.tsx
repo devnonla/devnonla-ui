@@ -1,6 +1,7 @@
 import { memo, type ReactNode, type Ref, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../../icon/Icon";
 import { cn } from "../../lib/cn";
+import { isImeKeyDown } from "../../lib/ime";
 import { glassOverlayClass, glassSurfaceClass } from "../../lib/surface";
 import { ChatSuggestProvider, type ChatTrigger, chatTokenAt } from "./ChatSuggestions";
 import { type ComposerCaret, type ComposerPart, emptyComposer, insertChipAt, insertCommandAt, insertTextAt, isComposerEmpty, normalizeParts, removeCommandPart, serializeComposer } from "./commandChips";
@@ -220,6 +221,7 @@ export function ChatInput({ inputRef, generating = false, placeholder = "Message
   const caretRef = useRef(caret);
   const pendingCaret = useRef(false);
   const composing = useRef(false);
+  const [composingNow, setComposingNow] = useState(false);
   const chipSeq = useRef(0);
   const listId = useId();
   const lockedRef = useRef(false);
@@ -394,6 +396,7 @@ export function ChatInput({ inputRef, generating = false, placeholder = "Message
 
   const handleKeyDown = (e: KeyboardEvent) => {
     if (e.isComposing || composing.current) return;
+    if (e.key === "Enter" && isImeKeyDown(e)) return;
     if (menuOpen) {
       const options = optionsRef.current;
       const currentIndex = options.findIndex((item) => item.id === activeOptionId);
@@ -458,9 +461,11 @@ export function ChatInput({ inputRef, generating = false, placeholder = "Message
     };
     const onCompositionStart = () => {
       composing.current = true;
+      setComposingNow(true);
     };
     const onCompositionEnd = () => {
       composing.current = false;
+      setComposingNow(false);
       handlers.current.syncFromDom();
     };
     const onFocus = () => setFocused(true);
@@ -509,7 +514,7 @@ export function ChatInput({ inputRef, generating = false, placeholder = "Message
       ) : null}
       <div className={cn(glassSurfaceClass, "relative isolate flex shrink-0 flex-col overflow-hidden rounded-xl border-(--nonla-input) bg-muted-strong pt-1 [.light:not(.dark)_&]:bg-background [.light:not(.dark)_&]:shadow-none [.light_.nonla-ui:not(.dark)_&]:bg-background [.light_.nonla-ui:not(.dark)_&]:shadow-none", disabled && "opacity-70")}>
         <div className="relative">
-          {isComposerEmpty(parts) ? <span className="pointer-events-none absolute top-1 left-2.5 text-sm text-quaternary-foreground">{placeholder}</span> : null}
+          {isComposerEmpty(parts) && !composingNow ? <span className="pointer-events-none absolute top-1 left-2.5 text-sm text-quaternary-foreground">{placeholder}</span> : null}
           <div className="max-h-[220px] overflow-y-auto px-2.5 pt-1 pb-2.5">
             <ComposerEditor editorRef={editorRef} />
           </div>
