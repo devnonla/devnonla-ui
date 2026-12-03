@@ -1,5 +1,7 @@
 import { type ComponentType, type CSSProperties, createContext, type ReactNode, useContext, useMemo } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { Checkbox } from "../checkbox/Checkbox";
 import { CodeBlock } from "../codeblock/CodeBlock";
@@ -37,8 +39,13 @@ const documentClass = cn(
   "[&_a]:text-link [&_a]:underline [&_a]:decoration-link-border [&_a]:decoration-[1.5px] [&_a]:underline-offset-[3px] hover:[&_a]:decoration-link",
   "[&_hr]:hidden",
   "[&_strong]:font-(--md-strong-weight,600)",
-  "[&_img]:my-(--md-img-my,4px) [&_img]:max-w-full [&_img]:rounded-lg",
+  /* Inline, so README badges sit in a row and `<p align="center">` centers them. */
+  "[&_img]:my-(--md-img-my,4px) [&_img]:inline-block [&_img]:max-w-full [&_img]:rounded-lg [&_img]:align-middle",
+  "[&_details]:my-(--md-list-my,8px) [&_summary]:cursor-pointer [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-border [&_kbd]:px-1 [&_kbd]:font-mono [&_kbd]:text-[0.85em]",
 );
+
+/** Raw HTML (GitHub README style) is parsed, then cleaned with GitHub's allow-list: no scripts, styles, or event handlers. */
+const rehypePlugins = [rehypeRaw, rehypeSanitize];
 
 const previewComponents: Components = {
   code({ className, children }) {
@@ -56,6 +63,13 @@ const previewComponents: Components = {
     return <MarkdownTable>{children}</MarkdownTable>;
   },
   a({ href, children, ...props }) {
+    if (href?.startsWith("#")) {
+      return (
+        <a href={href} {...props}>
+          {children}
+        </a>
+      );
+    }
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
@@ -125,7 +139,7 @@ function splitSoftBreaks(node: MdNode): MdNode[] {
 export function RichText({ source }: { source: string }) {
   return (
     <div className={documentClass}>
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkKeepLineBreaks]} components={previewComponents}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkKeepLineBreaks]} rehypePlugins={rehypePlugins} components={previewComponents}>
         {source}
       </ReactMarkdown>
     </div>

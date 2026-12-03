@@ -365,6 +365,58 @@ export default function Demo() {
 }
 ```
 
+## HTML trong markdown
+
+Viết thẳng thẻ HTML trong markdown như README trên GitHub: `<p align="center">`, `<img width>`, badge, `<details>`, `<kbd>`, `<br>`. HTML được lọc theo danh sách thẻ và thuộc tính của GitHub, nên `<script>`, `style`, `onclick` và link `javascript:` bị bỏ.
+
+Đoạn dưới là HTML viết trong chính file markdown của trang này:
+
+<p align="center"><img src="https://github.com/devnonla.png" alt="Logo" width="96" height="96"></p>
+
+<h1 align="center">Nonla Desk</h1>
+
+<p align="center"><strong>A desktop for small tools, written by your coding agent.</strong><br>Everything runs locally.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-12%2B-1a1a1a?style=flat-square&logo=apple&logoColor=white" alt="macOS 12+">
+  <img src="https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2">
+</p>
+
+<details>
+<summary>Cài đặt</summary>
+
+Bấm <kbd>⌘</kbd> <kbd>K</kbd> rồi gõ **install**.
+
+- Không cần đăng nhập
+- Chạy trên máy
+
+</details>
+
+Nguồn:
+
+````md
+<p align="center"><img src="https://github.com/devnonla.png" alt="Logo" width="96" height="96"></p>
+
+<h1 align="center">Nonla Desk</h1>
+
+<p align="center"><strong>A desktop for small tools, written by your coding agent.</strong><br>Everything runs locally.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-12%2B-1a1a1a?style=flat-square&logo=apple&logoColor=white" alt="macOS 12+">
+  <img src="https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2">
+</p>
+
+<details>
+<summary>Cài đặt</summary>
+
+Bấm <kbd>⌘</kbd> <kbd>K</kbd> rồi gõ **install**.
+
+- Không cần đăng nhập
+- Chạy trên máy
+
+</details>
+````
+
 ## API
 
 | Property | Description | Type | Default |

@@ -51,6 +51,19 @@ function isHr(text: string): boolean {
   return /^ {0,3}(?:(?:-\s*){3,}|(?:\*\s*){3,}|(?:_\s*){3,})$/.test(text);
 }
 
+const HTML_OPEN = /^ {0,3}<([a-zA-Z][a-zA-Z0-9-]*)(?=[\s/>]|$)/;
+
+/** Open minus closed `<tag>` count in `text`. Self-closing tags do not count. */
+function htmlDepth(tag: string, text: string): number {
+  const re = new RegExp(`<(/?)${tag}(?=[\\s/>])[^>]*?(/?)>`, "gi");
+  let depth = 0;
+  for (const match of text.matchAll(re)) {
+    if (match[1]) depth--;
+    else if (!match[2]) depth++;
+  }
+  return depth;
+}
+
 const LIST_LINE = /^(\s*)([-+*]|\d{1,9}[.)])([ \t]+)(.*)$/;
 
 function isListItemLine(text: string): boolean {
@@ -116,6 +129,17 @@ export function parseMarkdownDoc(markdown: string): MarkdownDoc {
 
     const start = i;
     i++;
+    const htmlTag = HTML_OPEN.exec(line.text)?.[1];
+    let depth = htmlTag ? htmlDepth(htmlTag, line.text) : 0;
+    if (htmlTag && depth > 0) {
+      // An open HTML block such as `<details>` keeps blank lines and markdown inside it, up to its closing tag.
+      while (i < lines.length && (depth > 0 || lines[i]?.text !== "")) {
+        depth += htmlDepth(htmlTag, lines[i]?.text ?? "");
+        i++;
+      }
+      groups.push({ kind: "text", lineStart: start, lineEnd: i });
+      continue;
+    }
     while (i < lines.length) {
       const next = lines[i];
       if (!next || next.text === "" || isHeading(next.text) || isHr(next.text) || fenceMark(next.text) || isListItemLine(next.text)) break;
