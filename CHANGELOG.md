@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.7] - 2026-12-03
+
+### Added
+
+- `MarkdownViewer` renders raw HTML the way GitHub READMEs use it: `<p align="center">`, `<img width>`, badges, `<details>`/`<summary>`, `<kbd>`, `<br>`. HTML is cleaned with GitHub's allow-list (`rehype-sanitize`), so `<script>`, `style`, event handlers and `javascript:` links are dropped. An open HTML block such as `<details>` stays one block across blank lines.
+
+### Changed
+
+- `CodeBlock` shows code only by default: the header row appears only when `title` is set, and the copy button floats in the top-right corner on hover. The language name is no longer shown.
+- Fenced code is 13px (`--nonla-mono-text-size`, was `text-sm` 14px).
+- Inline code has 1px less padding on each side and sits level with the surrounding text.
+- Markdown images are inline, so badges sit in a row. Links to `#anchors` no longer open a new tab.
+
+### Upgrade notes
+
+- To keep a `CodeBlock` header, pass `title`. To keep 14px code, set `--nonla-mono-text-size: var(--nonla-sm-text-size)`.
+
 ## [0.20.6] - 2026-11-30
 
 ### Fixed
@@ -678,6 +695,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace class `nonla-chat-shimmer` with `Shimmer` or `.nonla-shimmer`.
 - `resolveToolUI(toolName, extras?)` — second argument is optional; extra UIs are checked first.
 
+[0.20.7]: https://github.com/devnonla/devnonla-ui/compare/v0.20.6...v0.20.7
 [0.20.6]: https://github.com/devnonla/devnonla-ui/compare/v0.20.5...v0.20.6
 [0.20.5]: https://github.com/devnonla/devnonla-ui/compare/v0.20.4...v0.20.5
 [0.20.4]: https://github.com/devnonla/devnonla-ui/compare/v0.20.3...v0.20.4
