@@ -33,7 +33,7 @@ const GROUPS = [
     note: "Config is --nonla-base-text-size. Mono code reads --nonla-mono-text-size.",
     items: [
       { token: "--nonla-base-text-size", alias: "", use: "Default body size. Leading is 1.6.", kind: "type", className: "text-(length:--nonla-base-text-size) leading-[calc(var(--nonla-base-text-size)*1.6)]" },
-      { token: "--nonla-mono-text-size", alias: "", use: "Fenced code. Same size as text-sm.", kind: "type", className: "font-mono text-(length:--nonla-mono-text-size) leading-[calc(var(--nonla-mono-text-size)*1.6)]" },
+      { token: "--nonla-mono-text-size", alias: "", use: "Fenced code. 13px, one step under text-sm.", kind: "type", className: "font-mono text-(length:--nonla-mono-text-size) leading-[calc(var(--nonla-mono-text-size)*1.6)]" },
     ],
   },
   {

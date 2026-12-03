@@ -86,8 +86,8 @@
   --nonla-2xs-text-size: 11px;
   /* Navigation rows and tooltips (500 weight). Cloudflare uses 13px; set 13px for a denser look. */
   --nonla-nav-text-size: 14px;
-  /* Fenced code. Same size as `text-sm`. */
-  --nonla-mono-text-size: var(--nonla-sm-text-size);
+  /* Fenced code. One step under `text-sm`, so blocks stay compact. */
+  --nonla-mono-text-size: 13px;
   --nonla-radius: 8px;
   --nonla-height: 32px;
   --nonla-height-sm: 24px;

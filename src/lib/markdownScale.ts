@@ -3,9 +3,10 @@ import type { CSSProperties } from "react";
 /**
  * One markdown scale. Body reads `--nonla-base-text-size` (`text-base`). Leading is 1.6.
  * Tables always use `text-base`.
- * Fenced code reads `--nonla-mono-text-size`, which is `text-sm`.
+ * Fenced code reads `--nonla-mono-text-size` (13px).
  * Inline code is `0.95em` of the surrounding text: Geist Mono has a shorter x-height than Inter, so at 0.95em
  * its lowercase stands about 93% as tall as the body (0.875em was 85% and read small). The chip still fits the line.
+ * It also sits about 0.5px low on the baseline, so `align-[0.035em]` lifts the chip and its text to the body's center.
  * Class fallbacks match these values when the variables are not set.
  */
 export const markdownScaleStyle = {
@@ -88,7 +89,7 @@ export const markdownParagraphClass = "nonla-typo m-0 my-(--md-p-my,1px) py-(--m
  * Inline code. Slightly smaller than the line, normal weight, a 4% wash and a 6% hairline (inset, so the box size does not change).
  * Both are ink on whatever sits behind, so the chip reads on the page, a card, and a chat bubble.
  * A token stays whole; the line breaks before it.
- * Side padding 0.3em matches the space above the caps and below the baseline; the radius scales with the size (≈4px in body, more in headings).
+ * Side padding is 0.3em less 1px, with no vertical padding, so the chip stays tight; the radius scales with the size (≈4px in body, more in headings).
  */
 export const markdownInlineCodeClass =
-  "nonla-inline-code rounded-[0.3em] bg-(--nonla-inline-code-bg) shadow-[inset_0_0_0_1px_var(--nonla-inline-code-ring)] px-[0.3em] py-px align-baseline font-mono text-(length:--md-inline-size,0.95em) leading-none whitespace-nowrap";
+  "nonla-inline-code rounded-[0.3em] bg-(--nonla-inline-code-bg) shadow-[inset_0_0_0_1px_var(--nonla-inline-code-ring)] px-[calc(0.3em-1px)] py-0 align-[0.035em] font-mono text-(length:--md-inline-size,0.95em) leading-none whitespace-nowrap";
