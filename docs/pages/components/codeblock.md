@@ -33,7 +33,7 @@ Other `div` attributes pass through to the root.
 | --- | --- | --- | --- |
 | `code` | Source code to render | `string` | — |
 | `language` | Language for highlight.js, such as `tsx` or `json` | `string` | — |
-| `title` | Header label. Falls back to the language name. | `ReactNode` | — |
+| `title` | Header label, such as a filename. Without it the block shows code only, with the copy button on hover. | `ReactNode` | — |
 | `lineNumbers` | Show line numbers in the gutter | `boolean` | `false` |
 | `wordWrap` | Wrap long lines instead of scrolling sideways | `boolean` | `false` |
 | `className` | Extra class on the root | `string` | — |

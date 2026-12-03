@@ -3,7 +3,7 @@ import { ButtonCopy } from "../button/ButtonCopy";
 import { cn } from "../lib/cn";
 import type { ControlSize } from "../lib/sizes";
 import { OverlayScroll } from "../scroll/OverlayScroll";
-import { highlightCode, languageLabel, wrapHljsLines } from "./highlight";
+import { highlightCode, wrapHljsLines } from "./highlight";
 
 type CodeBlockContextValue = {
   code: string;
@@ -16,7 +16,7 @@ export type CodeBlockProps = ComponentProps<"div"> & {
   code: string;
   /** Language for highlight.js (`javascript`, `tsx`, `json`, …). */
   language?: string;
-  /** Filename / label shown in the header. Falls back to the language name. */
+  /** Filename / label shown in a header row. Without it the block is code only, with the copy button on hover. */
   title?: ReactNode;
   /** Show gutter line numbers. */
   lineNumbers?: boolean;
@@ -40,17 +40,17 @@ export function CodeBlock({ code, language, title, lineNumbers = false, wordWrap
     return lineNumbers ? wrapHljsLines(highlighted) : highlighted;
   }, [code, language, lineNumbers]);
 
-  const label = title ?? languageLabel(language);
-
   return (
     <CodeBlockContext.Provider value={{ code }}>
-      <div className={cn("nonla-codeblock relative flex min-w-0 w-full flex-col overflow-clip rounded-xl border border-border bg-card text-sm text-foreground", className)} data-language={language} {...props}>
-        <div className="nonla-codeblock-header flex h-8 items-center justify-between gap-2 pl-3 pr-1 text-xs text-muted-foreground">
-          <div className="flex min-w-0 items-center gap-2">
-            {label ? <span className="truncate font-medium">{label}</span> : null}
+      <div className={cn("nonla-codeblock group/codeblock relative flex min-w-0 w-full flex-col overflow-clip rounded-xl border border-border bg-card text-sm text-foreground", className)} data-language={language} {...props}>
+        {title ? (
+          <div className="nonla-codeblock-header flex h-8 items-center justify-between gap-2 pl-3 pr-1 text-xs text-muted-foreground">
+            <span className="min-w-0 truncate font-medium">{title}</span>
+            <CodeBlockCopyButton />
           </div>
-          <CodeBlockCopyButton />
-        </div>
+        ) : (
+          <CodeBlockCopyButton className="absolute top-1 right-1 z-10 rounded-md bg-card opacity-0 transition-opacity group-hover/codeblock:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
+        )}
 
         <OverlayScroll
           autoHeight
